@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHEEM MEERAN MOHIDEEN M — Software Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Anton (bold condensed), Oswald (display), Plus Jakarta Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              deep: '#1e0910',
+              surface: '#280d16',
+              card: '#2d0f19',
+              rich: '#4b1526',
+              accent: '#6b1d36',
+            },
+            gold: {
+              antique: '#c8a33a',
+              bright: '#d4af37',
+              soft: '#e8c96c',
+              muted: '#9e7f2a',
+            },
+            ivory: {
+              DEFAULT: '#f8f4ec',
+              muted: '#d6ccbc',
+              dim: '#a39686',
+            },
+          },
+          fontFamily: {
+            display: ['Anton', 'Oswald', 'sans-serif'],
+            subheading: ['Oswald', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base styling & scrollbar */
+    :root {
+      --bg-deep: #1e0910;
+      --accent-burgundy: #4b1526;
+      --gold-primary: #c8a33a;
+      --gold-bright: #d4af37;
+      --text-ivory: #f8f4ec;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-ivory);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise / grain overlay for luxury depth */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.8) 0.5px, transparent 0.5px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14050a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4b1526;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 163, 58, 0.25);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c8a33a;
+    }
+
+    /* Outlined giant display text */
+    .text-outline-gold {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(200, 163, 58, 0.28);
+    }
+    .text-outline-ivory {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(248, 244, 236, 0.16);
+    }
+    @media (min-width: 768px) {
+      .text-outline-gold {
+        -webkit-text-stroke: 2px rgba(200, 163, 58, 0.26);
+      }
+      .text-outline-ivory {
+        -webkit-text-stroke: 2px rgba(248, 244, 236, 0.14);
+      }
+    }
+
+    /* Infinite Marquee Animation */
+    @keyframes marquee {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glassmorphic Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(75, 21, 38, 0.32), rgba(30, 9, 16, 0.72));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(200, 163, 58, 0.18);
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 18px 40px -15px rgba(200, 163, 58, 0.16);
+      transform: translateY(-4px);
+    }
+
+    /* Project Row Hover Glow */
+    .project-row {
+      position: relative;
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .project-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(200, 163, 58, 0.08), rgba(75, 21, 38, 0.28), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .project-row:hover::before {
+      opacity: 1;
+    }
+
+    /* Gold shimmer button */
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #c8a33a 55%, #b18c26 100%);
+      color: #1e0910;
+      box-shadow: 0 8px 25px -8px rgba(212, 175, 55, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -6px rgba(212, 175, 55, 0.7);
+      filter: brightness(1.06);
+    }
+
+    /* Preloader transition */
+    #preloader {
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Portrait vignette */
+    .portrait-frame {
+      background: radial-gradient(circle at 50% 42%, rgba(200, 163, 58, 0.22) 0%, rgba(75, 21, 38, 0.45) 48%, rgba(30, 9, 16, 0.98) 82%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-antique selection:text-burgundy-deep">
+  <!-- Subtle grain overlay -->
+  <div class="grain-overlay"></div>
+
+  <!-- 1. ANIMATED INTRO / PRELOADER -->
+  <div
+    id="preloader"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-burgundy-deep"
+  >
+    <div class="relative flex items-center justify-center w-64 h-64 sm:w-80 sm:h-80">
+      <!-- Orbiting particle canvas -->
+      <canvas id="preloaderCanvas" class="w-full h-full"></canvas>
+      <!-- Center Circular Gold 'RM' Monogram Logo -->
+      <div
+        class="absolute flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-gold-antique/50 bg-burgundy-rich/40 shadow-[0_0_50px_rgba(200,163,58,0.28)]"
+      >
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20" aria-label="RM Monogram Logo">
+          <polygon points="18,16 56,16 74,34 48,58 76,34 76,84 62,84 62,54 46,68 30,54 30,84 18,84" fill="#d4af37" />
+          <polygon points="30,30 50,30 60,40 46,52" fill="#1e0910" />
+        </svg>
+      </div>
+    </div>
+    <p class="mt-4 font-subheading tracking-[0.38em] text-xs uppercase text-gold-soft/80">
+      Initializing Portfolio
+    </p>
+  </div>
+
+  <!-- STICKY GLASSMORPHIC NAVBAR -->
+  <header
+    class="fixed top-0 left-0 right-0 z-30 border-b border-gold-antique/15 bg-burgundy-deep/75 backdrop-blur-xl"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand / Gold 'RM' Monogram Logo -->
+      <a href="#hero" class="flex items-center gap-3 group" aria-label="Home">
+        <div
+          class="w-10 h-10 rounded-full border border-gold-antique/45 bg-burgundy-rich/60 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:border-gold-bright"
+        >
+          <svg viewBox="0 0 100 100" class="w-7 h-7" aria-label="RM Monogram Logo">
+            <polygon points="18,16 56,16 74,34 48,58 76,34 76,84 62,84 62,54 46,68 30,54 30,84 18,84" fill="#d4af37" />
+            <polygon points="30,30 50,30 60,40 46,52" fill="#1e0910" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display tracking-wider text-lg text-ivory block" id="nav-name">RAHEEM</span>
+          <span class="text-[10px] tracking-[0.26em] uppercase text-gold-antique block -mt-1">Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-xs font-medium tracking-[0.18em] uppercase text-ivory-muted">
+        <a href="#about" class="hover:text-gold-bright transition-colors">About</a>
+        <a href="#projects" class="hover:text-gold-bright transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-gold-bright transition-colors">Experience</a>
+        <a href="#toolkit" class="hover:text-gold-bright transition-colors">Toolkit</a>
+        <a href="#contact" class="hover:text-gold-bright transition-colors">Contact</a>
+      </nav>
+
+      <!-- Download Resume Button + Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <a
+          href="Raheem_Resume.pdf"
+          download="Raheem_Resume.pdf"
+          class="btn-gold px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold tracking-[0.14em] uppercase inline-flex items-center gap-2"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Resume
+        </a>
+        <button
+          id="mobileMenuBtn"
+          class="md:hidden p-2 rounded-lg border border-gold-antique/30 text-ivory hover:border-gold-bright"
+          aria-label="Toggle Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div
+      id="mobileMenu"
+      class="hidden md:hidden border-t border-gold-antique/15 bg-burgundy-deep/95 backdrop-blur-xl px-6 py-4 space-y-3 text-sm tracking-[0.16em] uppercase"
+    >
+      <a href="#about" class="block py-2 text-ivory-muted hover:text-gold-bright mobile-link">About</a>
+      <a href="#projects" class="block py-2 text-ivory-muted hover:text-gold-bright mobile-link">Projects</a>
+      <a href="#experience" class="block py-2 text-ivory-muted hover:text-gold-bright mobile-link">Experience</a>
+      <a href="#toolkit" class="block py-2 text-ivory-muted hover:text-gold-bright mobile-link">Toolkit</a>
+      <a href="#contact" class="block py-2 text-ivory-muted hover:text-gold-bright mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section
+      id="hero"
+      class="relative min-h-screen pt-24 sm:pt-28 pb-16 flex flex-col justify-center overflow-hidden"
+    >
+      <!-- Ambient Burgundy-Gold Glow -->
+      <div
+        class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] sm:w-[760px] h-[540px] sm:h-[760px] rounded-full bg-burgundy-rich/40 blur-[130px]"
+      ></div>
+      <div
+        class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[440px] h-[300px] sm:h-[440px] rounded-full bg-gold-antique/15 blur-[100px]"
+      ></div>
+
+      <!-- Giant Background Display Typography -->
+      <div
+        class="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center overflow-hidden z-0"
+      >
+        <h1
+          class="font-display text-outline-gold text-[23vw] sm:text-[19vw] lg:text-[17vw] leading-none tracking-[0.04em] uppercase whitespace-nowrap opacity-90"
+        >
+          PORTFOLIO
+        </h1>
+      </div>
+
+      <!-- Foreground 3-Column Hero Grid -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+          <!-- Left Column: Name, Role Badge, Bio -->
+          <div class="lg:col-span-4 space-y-5 text-center lg:text-left order-2 lg:order-1">
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-antique/40 bg-burgundy-rich/45 backdrop-blur-md"
+            >
+              <span class="w-2 h-2 rounded-full bg-gold-bright animate-pulse"></span>
+              <span
+                class="text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-gold-soft"
+                id="hero-role"
+              >
+                Software Engineer
+              </span>
+            </div>
+
+            <h2
+              class="font-display text-5xl sm:text-6xl xl:text-7xl leading-[0.95] tracking-wide uppercase text-ivory"
+              id="hero-name"
+            >
+              RAHEEM <span class="text-gold-bright">M</span>
+            </h2>
+
+            <p class="text-sm sm:text-base text-ivory-muted leading-relaxed max-w-md mx-auto lg:mx-0" id="hero-bio">
+              Computer Science and Business Systems undergraduate with a strong foundation in Python, SQL, Web Development, and AWS Cloud. Passionate about building scalable applications.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a
+                href="#projects"
+                class="btn-gold px-6 py-3 rounded-full text-xs font-bold tracking-[0.16em] uppercase"
+              >
+                View Work
+              </a>
+              <a
+                href="https://github.com/Raheem2006"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-full border border-gold-antique/40 bg-burgundy-surface/70 text-xs font-semibold tracking-[0.16em] uppercase text-ivory hover:border-gold-bright hover:text-gold-soft transition-colors"
+              >
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Center Column: Portrait Photo -->
+          <div class="lg:col-span-4 flex justify-center order-1 lg:order-2">
+            <div
+              class="relative w-64 h-80 sm:w-80 sm:h-[420px] rounded-[2rem] p-[2px] bg-gradient-to-b from-gold-bright/70 via-burgundy-accent to-burgundy-deep shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
+            >
+              <div class="portrait-frame relative w-full h-full rounded-[1.9rem] overflow-hidden flex items-end justify-center">
+                <!-- Save your photo as portrait.png in the same folder as index.html -->
+                <img
+                  id="hero-portrait"
+                  src="portrait.png"
+                  alt="Raheem Meeran Mohideen M Portrait"
+                  class="w-full h-full object-cover object-top mix-blend-normal transition-transform duration-700 hover:scale-105"
+                />
+                <!-- Subtle dark burgundy bottom vignette overlay -->
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-burgundy-deep via-burgundy-deep/65 to-transparent"
+                ></div>
+                <!-- Subtle corner badge -->
+                <div
+                  class="absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-2.5 rounded-2xl border border-gold-antique/30 bg-burgundy-deep/75 backdrop-blur-md"
+                >
+                  <span class="text-[11px] tracking-[0.18em] uppercase text-ivory-muted">Based in</span>
+                  <span class="text-xs font-semibold tracking-wider text-gold-soft">Chennai, IN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Key Stats Grid -->
+          <div class="lg:col-span-4 order-3">
+            <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4 max-w-md mx-auto lg:ml-auto lg:mr-0" id="hero-stats">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INFINITE TECH STACK MARQUEE -->
+    <div
+      class="relative z-10 border-y border-gold-antique/25 bg-burgundy-rich/40 backdrop-blur-sm py-4 sm:py-5 overflow-hidden marquee-wrapper"
+    >
+      <div class="animate-marquee flex items-center gap-8 sm:gap-12 font-display text-xl sm:text-3xl tracking-[0.08em] uppercase text-ivory/90" id="marquee-track">
+        <!-- Populated twice in JS for seamless infinite loop -->
+      </div>
+    </div>
+
+    <!-- 4. BACKGROUND & PHILOSOPHY SECTION -->
+    <section id="about" class="relative py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+        <div class="lg:col-span-4">
+          <span class="text-xs font-semibold tracking-[0.26em] uppercase text-gold-antique block mb-3">
+            01 / Philosophy
+          </span>
+          <h2 class="font-display text-4xl sm:text-5xl tracking-wide uppercase text-ivory leading-[0.98]">
+            Background &amp; Philosophy
+          </h2>
+          <div class="w-16 h-1 bg-gold-antique mt-5 rounded-full"></div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <p class="text-2xl sm:text-3xl lg:text-4xl font-medium leading-[1.35] text-ivory">
+            Experienced in
+            <span class="text-gold-bright font-semibold">responsive web application development</span>,
+            Power BI dashboard creation, and
+            <span class="text-gold-bright font-semibold">AWS cloud technologies</span>
+            through internships and academic projects.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Glassmorphic Pillar Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 reveal" id="philosophy-cards">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 5. "THINGS I'VE SHIPPED." (Projects Section) -->
+    <section id="projects" class="relative py-20 sm:py-28 border-t border-gold-antique/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <span class="text-xs font-semibold tracking-[0.26em] uppercase text-gold-antique block mb-3">
+              02 / Selected Works
+            </span>
+            <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl tracking-wide uppercase text-ivory leading-[0.94]">
+              Things I've <span class="text-gold-bright">Shipped.</span>
+            </h2>
+          </div>
+          <p class="text-sm text-ivory-muted max-w-sm">
+            Click any project row to inspect the architecture, tech stack, and key features.
+          </p>
+        </div>
+
+        <!-- Interactive Project Rows -->
+        <div class="border-t border-gold-antique/25 divide-y divide-gold-antique/20 reveal" id="projects-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. "INTERNSHIPS & EDUCATION." (Timeline) -->
+    <section id="experience" class="relative py-20 sm:py-28 border-t border-gold-antique/15 bg-burgundy-surface/45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <!-- Left Column: Animated Metric Callout -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+            <span class="text-xs font-semibold tracking-[0.26em] uppercase text-gold-antique block mb-3">
+              03 / Track Record
+            </span>
+            <h2 class="font-display text-5xl sm:text-6xl tracking-wide uppercase text-ivory leading-[0.94]">
+              Internships &amp;<br /><span class="text-gold-bright">Education.</span>
+            </h2>
+
+            <div class="glass-card rounded-3xl p-8 mt-8 border border-gold-antique/30">
+              <div class="flex items-baseline gap-2">
+                <span
+                  id="animatedCounter"
+                  data-target="78"
+                  class="font-display text-7xl sm:text-8xl text-gold-bright leading-none"
+                >0</span>
+                <span class="font-display text-5xl text-gold-antique">%</span>
+              </div>
+              <p class="font-subheading tracking-[0.18em] uppercase text-sm text-ivory mt-2">
+                Academic Score (7.78 / 10 CGPA)
+              </p>
+              <p class="text-xs sm:text-sm text-ivory-muted mt-3 leading-relaxed">
+                B.Tech in Computer Science and Business Systems at Vel Tech Multi Tech Dr Rangarajan Dr Sakunthala Engineering College (2023–2027).
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Vertical Timeline -->
+          <div class="lg:col-span-7 reveal">
+            <div class="relative pl-6 sm:pl-8 border-l-2 border-gold-antique/30 space-y-10" id="timeline-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BOLD QUOTE / BANNER SECTION -->
+    <section class="relative py-20 sm:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <h2 class="font-display text-5xl sm:text-7xl lg:text-[5.5rem] uppercase leading-[0.92] tracking-wide text-ivory">
+              Less Talk.<br />
+              <span class="text-outline-gold">More</span> <span class="text-gold-bright">Deploys.</span>
+            </h2>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div
+              class="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-burgundy-rich via-burgundy-accent to-gold-antique/85 border border-gold-bright/50 shadow-[0_25px_70px_-20px_rgba(200,163,58,0.35)]"
+            >
+              <p class="font-display text-2xl sm:text-3xl tracking-wide uppercase leading-tight text-ivory drop-shadow">
+                “Seeking an entry-level Software Engineer role in a technology-driven organization.”
+              </p>
+              <div class="mt-5 flex items-center gap-3 text-xs tracking-[0.2em] uppercase text-ivory/90 font-semibold">
+                <span class="w-8 h-[2px] bg-ivory/80"></span>
+                <span>Career Goal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. "THE TOOLKIT." (Skills 3x2 Grid) -->
+    <section id="toolkit" class="relative py-20 sm:py-28 border-t border-gold-antique/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-14 reveal">
+          <span class="text-xs font-semibold tracking-[0.26em] uppercase text-gold-antique block mb-3">
+            04 / Capabilities &amp; Certifications
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl tracking-wide uppercase text-ivory leading-[0.94]">
+            The <span class="text-gold-bright">Toolkit.</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="toolkit-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. "LET'S BUILD SOMETHING BOLD." (Contact & Interactive Canvas) -->
+    <section id="contact" class="relative py-20 sm:py-28 border-t border-gold-antique/15 bg-burgundy-surface/50 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 reveal">
+          <span class="text-xs font-semibold tracking-[0.26em] uppercase text-gold-antique block mb-3">
+            05 / Contact
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl tracking-wide uppercase text-ivory leading-[0.94]">
+            Let's Build Something <span class="text-gold-bright">Bold.</span>
+          </h2>
+          <div class="mt-4 flex flex-wrap gap-6 text-sm text-ivory-muted">
+            <a href="mailto:raheemgreat05@gmail.com" class="hover:text-gold-bright transition-colors">✉ raheemgreat05@gmail.com</a>
+            <a href="tel:+919342224949" class="hover:text-gold-bright transition-colors">☎ +91 9342224949</a>
+            <a href="https://www.linkedin.com/in/raheem-meeran-mohideen-m-43309237b/" target="_blank" rel="noopener noreferrer" class="hover:text-gold-bright transition-colors">LinkedIn ↗</a>
+            <a href="https://github.com/Raheem2006" target="_blank" rel="noopener noreferrer" class="hover:text-gold-bright transition-colors">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Contact Form -->
+          <form id="contactForm" class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 space-y-5 reveal">
+            <div>
+              <label for="nameInput" class="block text-xs font-semibold tracking-[0.18em] uppercase text-gold-soft mb-2">
+                Your Name
+              </label>
+              <input
+                id="nameInput"
+                type="text"
+                required
+                placeholder="e.g. Arun Krishnan"
+                class="w-full rounded-xl bg-burgundy-deep/80 border border-gold-antique/25 px-4 py-3 text-sm text-ivory placeholder-ivory-dim/60 focus:outline-none focus:border-gold-bright transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="emailInput" class="block text-xs font-semibold tracking-[0.18em] uppercase text-gold-soft mb-2">
+                Email Address
+              </label>
+              <input
+                id="emailInput"
+                type="email"
+                required
+                placeholder="you@company.com"
+                class="w-full rounded-xl bg-burgundy-deep/80 border border-gold-antique/25 px-4 py-3 text-sm text-ivory placeholder-ivory-dim/60 focus:outline-none focus:border-gold-bright transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="messageInput" class="block text-xs font-semibold tracking-[0.18em] uppercase text-gold-soft mb-2">
+                Message
+              </label>
+              <textarea
+                id="messageInput"
+                rows="4"
+                required
+                placeholder="Tell me about the role, project, or opportunity..."
+                class="w-full rounded-xl bg-burgundy-deep/80 border border-gold-antique/25 px-4 py-3 text-sm text-ivory placeholder-ivory-dim/60 focus:outline-none focus:border-gold-bright transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-gold w-full py-3.5 rounded-xl text-xs font-bold tracking-[0.2em] uppercase"
+            >
+              Send Message
+            </button>
+
+            <p id="formFeedback" class="hidden text-center text-xs font-medium text-gold-soft pt-1"></p>
+          </form>
+
+          <!-- Right: Interactive Orbiting Particles Canvas -->
+          <div class="lg:col-span-6 relative h-[320px] sm:h-[420px] rounded-3xl border border-gold-antique/25 bg-burgundy-deep/75 overflow-hidden reveal">
+            <canvas id="contactCanvas" class="w-full h-full block"></canvas>
+            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+              <div
+                class="w-20 h-20 rounded-full border border-gold-antique/55 bg-burgundy-rich/55 backdrop-blur-md flex items-center justify-center shadow-[0_0_45px_rgba(200,163,58,0.3)]"
+              >
+                <svg viewBox="0 0 100 100" class="w-12 h-12" aria-label="RM Monogram Logo">
+                  <polygon points="18,16 56,16 74,34 48,58 76,34 76,84 62,84 62,54 46,68 30,54 30,84 18,84" fill="#d4af37" />
+                  <polygon points="30,30 50,30 60,40 46,52" fill="#1e0910" />
+                </svg>
+              </div>
+              <span class="mt-4 text-[10px] tracking-[0.3em] uppercase text-gold-soft/80">
+                Move Cursor To Interact
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-gold-antique/20 bg-burgundy-deep pt-14 pb-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8">
+        <p class="text-xs tracking-[0.18em] uppercase text-ivory-dim">
+          © <span id="yearNow">2026</span> Raheem Meeran Mohideen M. Crafted in Burgundy &amp; Gold.
+        </p>
+        <a
+          href="#hero"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold-antique/40 text-xs font-semibold tracking-[0.16em] uppercase text-gold-soft hover:bg-gold-antique hover:text-burgundy-deep transition-all"
+        >
+          Back to Top ↑
+        </a>
+      </div>
+
+      <!-- Giant Outlined Footer Name -->
+      <div class="select-none pointer-events-none text-center overflow-hidden">
+        <p class="font-display text-outline-ivory text-[15vw] sm:text-[13vw] leading-[0.82] tracking-[0.02em] uppercase whitespace-nowrap">
+            M R M
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div
+      class="relative w-full max-w-2xl rounded-3xl border border-gold-antique/45 bg-burgundy-surface p-6 sm:p-8 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.9)]"
+    >
+      <button
+        id="closeModalBtn"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full border border-gold-antique/35 text-ivory hover:bg-gold-antique hover:text-burgundy-deep transition-colors flex items-center justify-center"
+        aria-label="Close Modal"
+      >
+        ✕
+      </button>
+      <span id="modalYear" class="text-xs font-semibold tracking-[0.24em] uppercase text-gold-antique"></span>
+      <h3 id="modalTitle" class="font-display text-3xl sm:text-4xl uppercase tracking-wide text-ivory mt-1"></h3>
+      <p id="modalMetric" class="inline-block mt-3 px-3.5 py-1 rounded-full bg-gold-antique/15 border border-gold-antique/40 text-xs font-bold tracking-wider uppercase text-gold-soft"></p>
+      <p id="modalDescription" class="mt-5 text-sm sm:text-base text-ivory-muted leading-relaxed"></p>
+      <div id="modalTags" class="flex flex-wrap gap-2 mt-6"></div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          id="modalCode"
+          href="https://github.com/Raheem2006"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold px-6 py-2.5 rounded-full text-xs font-bold tracking-[0.16em] uppercase"
+        >
+          View on GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PORTFOLIO_DATA = {
+      name: 'RAHEEM MEERAN MOHIDEEN M',
+      shortName: 'RAHEEM',
+      role: 'Software Engineer',
+      stats: [
+        { value: '3', label: 'Internships Completed' },
+        { value: '2+', label: 'Featured Projects' },
+        { value: '7.78', label: 'B.Tech CGPA' },
+      ],
+      marqueeSkills: [
+        'PYTHON',
+        'SQL & MYSQL',
+        'HTML & CSS',
+        'JAVASCRIPT',
+        'FLASK',
+        'AWS CLOUD',
+        'POWER BI',
+        'DOCKER',
+      ],
+      philosophyCards: [
+        {
+          number: '01',
+          title: 'Web Development',
+          desc: 'Building responsive, accessible web applications using HTML5, CSS3, JavaScript, and Flask backends.',
+        },
+        {
+          number: '02',
+          title: 'Data & Analytics',
+          desc: 'Transforming raw datasets with SQL, Python (Pandas, NumPy), Excel, and Power BI into actionable KPI dashboards.',
+        },
+        {
+          number: '03',
+          title: 'Cloud & Containers',
+          desc: 'Deploying and managing containerized applications with Docker, Amazon ECS, and foundational AWS Cloud services.',
+        },
+      ],
+      projects: [
+        {
+          title: 'SMART STOCK — INVENTORY MANAGEMENT',
+          shortDesc: 'Full-stack inventory management system for product and stock tracking.',
+          fullDesc:
+            'Built a full-stack inventory management system for product and stock tracking. Implemented CRUD operations, stock transactions, and low-stock alerts. Developed backend API endpoints using Python and Flask integrated with a MySQL relational database.',
+          tags: ['Python', 'Flask', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+          year: 'Featured',
+          metric: 'Full-Stack App',
+          codeUrl: 'https://github.com/Raheem2006',
+        },
+        {
+          title: 'CUSTOMER SHOPPING BEHAVIOR DASHBOARD',
+          shortDesc: 'Interactive Power BI dashboard analyzing customer purchasing behavior.',
+          fullDesc:
+            'Developed an interactive Power BI dashboard to analyze customer purchasing behavior. Cleaned and transformed datasets using SQL for accurate reporting and created KPI reports and visualizations to identify key business trends.',
+          tags: ['Power BI', 'Excel', 'SQL'],
+          year: 'Featured',
+          metric: 'BI Analytics',
+          codeUrl: 'https://github.com/Raheem2006',
+        },
+      ],
+      timeline: [
+        {
+          period: '2025',
+          role: 'Power BI Intern',
+          org: 'AVNL, Chennai',
+          type: 'Internship',
+          summary:
+            'Developed interactive dashboards using Microsoft Power BI. Cleaned, transformed, and analyzed datasets for business reporting.',
+        },
+        {
+          period: '2025',
+          role: 'AWS Developer Intern',
+          org: 'EAGLE HITECH, Chennai',
+          type: 'Internship',
+          summary:
+            'Deployed and managed containerized applications using Docker and Amazon ECS. Learned AWS cloud services including deployment and application management.',
+        },
+        {
+          period: '2024',
+          role: 'Web Development Intern',
+          org: 'TOP TECH DEVELOPER, Chennai',
+          type: 'Internship',
+          summary:
+            'Developed responsive web pages using HTML5 and CSS3. Improved user interface responsiveness across desktop and mobile devices.',
+        },
+        {
+          period: '2023 — 2027',
+          role: 'B.Tech — Computer Science and Business Systems',
+          org: 'Vel Tech Multi Tech Dr Rangarajan Dr Sakunthala Engineering College',
+          type: 'Education · CGPA: 7.78/10',
+          summary:
+            'Building a strong foundation in software engineering, Python, SQL, web technologies, data analytics, and cloud computing.',
+        },
+      ],
+      toolkit: [
+        {
+          category: 'Programming & Libraries',
+          items: ['Python', 'Pandas', 'NumPy', 'Problem Solving'],
+        },
+        {
+          category: 'Web & Backend',
+          items: ['HTML5', 'CSS3', 'JavaScript', 'Flask'],
+        },
+        {
+          category: 'Data & Databases',
+          items: ['MySQL', 'SQL', 'Microsoft Excel', 'Power BI'],
+        },
+        {
+          category: 'Tools & Cloud',
+          items: ['AWS Cloud', 'Docker & Amazon ECS', 'GitHub', 'Jupyter Notebook & VS Code'],
+        },
+        {
+          category: 'Certifications',
+          items: [
+            'Microsoft Power BI',
+            'Web Development Fundamentals',
+            'AWS Cloud Basics',
+            'AI for Business Professionals',
+            'Data Visualisation — Tata Group',
+            'GenAI Powered Data Analytics — Tata Group',
+          ],
+        },
+        {
+          category: 'Soft Skills',
+          items: [
+            'Analytical Thinking',
+            'Adaptability',
+            'Communication',
+            'Teamwork',
+            'Time Management',
+            'Quick Learner',
+          ],
+        },
+      ],
+    };
+
+    function renderPortfolio() {
+      const statsEl = document.getElementById('hero-stats');
+      statsEl.innerHTML = PORTFOLIO_DATA.stats
+        .map(
+          (stat) => `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 text-center lg:text-left">
+            <div class="font-display text-3xl sm:text-5xl text-gold-bright leading-none">${stat.value}</div>
+            <div class="text-[10px] sm:text-xs font-medium tracking-[0.16em] uppercase text-ivory-muted mt-1.5">${stat.label}</div>
+          </div>
+        `
+        )
+        .join('');
+
+      const marqueeEl = document.getElementById('marquee-track');
+      const items = [...PORTFOLIO_DATA.marqueeSkills, ...PORTFOLIO_DATA.marqueeSkills];
+      marqueeEl.innerHTML = items
+        .map(
+          (skill) => `
+          <span class="flex items-center gap-8 sm:gap-12">
+            <span>${skill}</span>
+            <span class="text-gold-bright text-lg">•</span>
+          </span>
+        `
+        )
+        .join('');
+
+      const philEl = document.getElementById('philosophy-cards');
+      philEl.innerHTML = PORTFOLIO_DATA.philosophyCards
+        .map(
+          (card) => `
+          <div class="glass-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="font-display text-3xl text-gold-antique/70">${card.number}</span>
+              <h3 class="font-display text-2xl sm:text-3xl tracking-wide uppercase text-ivory mt-4">${card.title}</h3>
+              <p class="text-sm text-ivory-muted leading-relaxed mt-3">${card.desc}</p>
+            </div>
+            <div class="w-10 h-[2px] bg-gold-antique/60 mt-6"></div>
+          </div>
+        `
+        )
+        .join('');
+
+      const projEl = document.getElementById('projects-list');
+      projEl.innerHTML = PORTFOLIO_DATA.projects
+        .map(
+          (p, idx) => `
+          <button
+            type="button"
+            onclick="openProjectModal(${idx})"
+            class="project-row w-full text-left py-7 sm:py-9 px-3 sm:px-5 flex flex-col md:flex-row md:items-center justify-between gap-5 group cursor-pointer"
+          >
+            <div class="space-y-2 max-w-2xl">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold tracking-[0.2em] text-gold-antique">${p.year}</span>
+                <span class="w-6 h-[1px] bg-gold-antique/40"></span>
+                <span class="text-[11px] uppercase tracking-[0.16em] text-ivory-dim">Project</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl tracking-wide uppercase text-ivory group-hover:text-gold-bright transition-colors">
+                ${p.title}
+              </h3>
+              <p class="text-sm text-ivory-muted">${p.shortDesc}</p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                ${p.tags
+                  .map(
+                    (t) =>
+                      `<span class="px-2.5 py-1 rounded-full border border-gold-antique/25 bg-burgundy-rich/40 text-[10px] font-medium tracking-wider uppercase text-ivory-muted">${t}</span>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0">
+              <span class="font-display text-2xl sm:text-3xl text-gold-bright tracking-wide">${p.metric}</span>
+              <span class="text-xs font-semibold tracking-[0.18em] uppercase text-ivory-dim group-hover:text-gold-soft transition-colors">
+                Inspect →
+              </span>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+
+      const timeEl = document.getElementById('timeline-list');
+      timeEl.innerHTML = PORTFOLIO_DATA.timeline
+        .map(
+          (item) => `
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-gold-bright border-4 border-burgundy-deep shadow-[0_0_15px_rgba(212,175,55,0.65)]"></span>
+            <div class="inline-block px-3 py-1 rounded-full bg-burgundy-rich border border-gold-antique/40 text-[10px] font-bold tracking-[0.2em] uppercase text-gold-soft mb-3">
+              ${item.period} · ${item.type}
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl tracking-wide uppercase text-ivory">${item.role}</h3>
+            <p class="text-sm font-medium text-gold-antique mt-1">${item.org}</p>
+            <p class="text-sm text-ivory-muted leading-relaxed mt-3">${item.summary}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      const toolEl = document.getElementById('toolkit-grid');
+      toolEl.innerHTML = PORTFOLIO_DATA.toolkit
+        .map(
+          (group) => `
+          <div class="glass-card rounded-3xl p-7 border border-gold-antique/25">
+            <h3 class="font-display text-2xl tracking-wide uppercase text-gold-bright mb-4">${group.category}</h3>
+            <ul class="space-y-2.5">
+              ${group.items
+                .map(
+                  (skill) => `
+                  <li class="flex items-center gap-3 text-sm text-ivory-muted">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-antique"></span>
+                    <span>${skill}</span>
+                  </li>
+                `
+                )
+                .join('')}
+            </ul>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openProjectModal(index) {
+      const p = PORTFOLIO_DATA.projects[index];
+      document.getElementById('modalYear').textContent = `${p.year} • Selected Project`;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalMetric').textContent = p.metric;
+      document.getElementById('modalDescription').textContent = p.fullDesc;
+      document.getElementById('modalTags').innerHTML = p.tags
+        .map(
+          (t) =>
+            `<span class="px-3 py-1 rounded-full bg-burgundy-rich border border-gold-antique/35 text-xs text-ivory">${t}</span>`
+        )
+        .join('');
+      document.getElementById('modalCode').href = p.codeUrl;
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') {
+        e.currentTarget.classList.add('hidden');
+        e.currentTarget.classList.remove('flex');
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById('formFeedback');
+      feedback.textContent = 'Thank you! Your message has been received. I will get back to you soon.';
+      feedback.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => feedback.classList.add('hidden'), 5000);
+    });
+
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      const counterEl = document.getElementById('animatedCounter');
+      let counterStarted = false;
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !counterStarted) {
+              counterStarted = true;
+              const target = parseInt(counterEl.dataset.target, 10);
+              let current = 0;
+              const stepTime = 24;
+              const increment = Math.max(1, Math.ceil(target / 40));
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  counterEl.textContent = target;
+                  clearInterval(timer);
+                } else {
+                  counterEl.textContent = current;
+                }
+              }, stepTime);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      counterObserver.observe(counterEl);
+    }
+
+    function createOrbitCanvas(canvasId, interactive = false) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let mouse = { x: 0, y: 0, active: false };
+
+      const colors = ['#d4af37', '#c8a33a', '#f8f4ec', '#8f2948'];
+      const particles = Array.from({ length: interactive ? 48 : 34 }, (_, i) => ({
+        angle: (Math.PI * 2 * i) / (interactive ? 48 : 34),
+        radius: (interactive ? 75 : 58) + Math.random() * (interactive ? 95 : 42),
+        speed: (0.004 + Math.random() * 0.008) * (i % 2 === 0 ? 1 : -1),
+        size: 1.5 + Math.random() * 2.8,
+        color: colors[i % colors.length],
+        alpha: 0.45 + Math.random() * 0.55,
+      }));
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      if (interactive) {
+        canvas.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left - width / 2;
+          mouse.y = e.clientY - rect.top - height / 2;
+          mouse.active = true;
+        });
+        canvas.addEventListener('mouseleave', () => {
+          mouse.active = false;
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const cx = width / 2 + (mouse.active ? mouse.x * 0.08 : 0);
+        const cy = height / 2 + (mouse.active ? mouse.y * 0.08 : 0);
+
+        ctx.strokeStyle = 'rgba(200, 163, 58, 0.14)';
+        ctx.lineWidth = 1;
+        [0.42, 0.68].forEach((scale) => {
+          ctx.beginPath();
+          ctx.ellipse(
+            cx,
+            cy,
+            Math.min(width, height) * scale * 0.52,
+            Math.min(width, height) * scale * 0.34,
+            interactive ? 0.25 : 0,
+            0,
+            Math.PI * 2
+          );
+          ctx.stroke();
+        });
+
+        particles.forEach((p) => {
+          p.angle += p.speed;
+          const x = cx + Math.cos(p.angle) * p.radius;
+          const y = cy + Math.sin(p.angle) * p.radius * (interactive ? 0.65 : 0.82);
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = p.color;
+          ctx.beginPath();
+          ctx.arc(x, y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+
+    window.addEventListener('load', () => {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+      renderPortfolio();
+      initScrollAnimations();
+      createOrbitCanvas('preloaderCanvas', false);
+      createOrbitCanvas('contactCanvas', true);
+
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden-loader');
+      }, 1700);
+    });
+  </script>
+</body>
+</html>
